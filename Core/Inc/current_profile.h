@@ -1,0 +1,101 @@
+
+
+#ifndef CURRENT_PROFILE_H
+#define CURRENT_PROFILE_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+typedef enum
+{
+    CURRENT_PROFILE_LOCKED = 0,
+    CURRENT_PROFILE_FREE = 1,
+    CURRENT_PROFILE_INERTIA = 2,
+    CURRENT_PROFILE_SUSTAIN = 3,
+    CURRENT_PROFILE_BRAKE = 4,
+    CURRENT_PROFILE_LDLQ = 5,
+} CurrentProfile_Mode;
+
+#ifndef CURRENT_PROFILE_MODE
+#define CURRENT_PROFILE_MODE CURRENT_PROFILE_BRAKE
+#endif
+
+#ifndef CURRENT_PROFILE_STEP_TICKS
+#define CURRENT_PROFILE_STEP_TICKS 2400u
+#endif
+#ifndef CURRENT_PROFILE_FREE_PULSE_TICKS
+#define CURRENT_PROFILE_FREE_PULSE_TICKS 1600u
+#endif
+
+#ifndef CURRENT_PROFILE_LOCKED_STEP_A
+#define CURRENT_PROFILE_LOCKED_STEP_A 3.0f
+#endif
+
+#ifndef CURRENT_PROFILE_AW_REF_A
+#define CURRENT_PROFILE_AW_REF_A 8.0f
+#endif
+#ifndef CURRENT_PROFILE_AW_RELEASE_A
+#define CURRENT_PROFILE_AW_RELEASE_A 2.0f
+#endif
+#ifndef CURRENT_PROFILE_AW_VLIMIT_V
+#define CURRENT_PROFILE_AW_VLIMIT_V 1.5f
+#endif
+
+#ifndef CURRENT_PROFILE_FREE_IQ_A
+#define CURRENT_PROFILE_FREE_IQ_A 1.0f
+#endif
+
+#ifndef CURRENT_PROFILE_INERTIA_IQ_A
+#define CURRENT_PROFILE_INERTIA_IQ_A 5.0f
+#endif
+#ifndef CURRENT_PROFILE_INERTIA_ACCEL_TICKS
+#define CURRENT_PROFILE_INERTIA_ACCEL_TICKS 320u
+#endif
+#ifndef CURRENT_PROFILE_INERTIA_COAST_TICKS
+#define CURRENT_PROFILE_INERTIA_COAST_TICKS 32000u
+#endif
+
+#ifndef CURRENT_PROFILE_SUSTAIN_IQ_A
+#define CURRENT_PROFILE_SUSTAIN_IQ_A 5.0f
+#endif
+#ifndef CURRENT_PROFILE_SUSTAIN_TICKS
+#define CURRENT_PROFILE_SUSTAIN_TICKS 80000u
+#endif
+
+#ifndef CURRENT_PROFILE_BRAKE_IQ_A
+#define CURRENT_PROFILE_BRAKE_IQ_A 5.0f
+#endif
+#ifndef CURRENT_PROFILE_BRAKE_ACCEL_TICKS
+#define CURRENT_PROFILE_BRAKE_ACCEL_TICKS 320u
+#endif
+#ifndef CURRENT_PROFILE_BRAKE_DECEL_TICKS
+#define CURRENT_PROFILE_BRAKE_DECEL_TICKS 240u
+#endif
+
+#ifndef CURRENT_PROFILE_LDLQ_STEP_A
+#define CURRENT_PROFILE_LDLQ_STEP_A 5.0f
+#endif
+
+#ifndef CURRENT_PROFILE_LOCKED_MAX_DISPLACEMENT_RAD
+#define CURRENT_PROFILE_LOCKED_MAX_DISPLACEMENT_RAD 0.05f
+#endif
+
+typedef struct
+{
+    float idRef, iqRef;
+    float vLimit;
+} CurrentProfile_Command;
+
+void CurrentProfile_Init(void);
+
+void CurrentProfile_Start(CurrentProfile_Mode mode);
+
+CurrentProfile_Command CurrentProfile_OnControlTick(float thetaMech, float omegaMech);
+
+bool CurrentProfile_IsDone(void);
+
+bool CurrentProfile_HasFault(void);
+
+uint32_t CurrentProfile_TicksToNextStep(void);
+
+#endif

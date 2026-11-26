@@ -1,0 +1,344 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "EncoderCalib",
+            "displayName": "Calibracao do encoder (V/f em malha aberta)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "ENCODER_CALIB": "ON"
+            }
+        },
+        {
+            "name": "EncoderCalibCheck",
+            "displayName": "Conferencia da compensacao do encoder (V/f, compensacao ligada)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "ENCODER_CALIB_CHECK": "ON"
+            }
+        },
+        {
+            "name": "Inertia",
+            "displayName": "Inercia e atrito (rotor livre, pulsos de iq) para o alvo inertia_fit",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "INERTIA_TEST": "ON",
+                "INERTIA_ACCEL_TICKS": "2400",
+                "INERTIA_COAST_TICKS": "48000",
+                "INERTIA_LABEL": "com-volante-shunt-novo"
+            }
+        },
+        {
+            "name": "RsCalib2A",
+            "displayName": "Rs do comissionamento a 2 A por 8 s (par 2 A / 6 A, inclinacao dV/dI)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MOTOR_CALIB_RUN": "ON",
+                "MOTOR_CALIB_TARGET_A": "2.0",
+                "MOTOR_CALIB_RS_TICKS": "64000"
+            }
+        },
+        {
+            "name": "RsCalib6A",
+            "displayName": "Rs do comissionamento a 6 A por 8 s (par 2 A / 6 A, inclinacao dV/dI)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MOTOR_CALIB_RUN": "ON",
+                "MOTOR_CALIB_TARGET_A": "6.0",
+                "MOTOR_CALIB_RS_TICKS": "64000"
+            }
+        },
+        {
+            "name": "RsCalib6A_B",
+            "displayName": "Rs a 6 A por 8 s alinhado na fase B (corrente lida so' por Ib)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MOTOR_CALIB_RUN": "ON",
+                "MOTOR_CALIB_TARGET_A": "6.0",
+                "MOTOR_CALIB_RS_TICKS": "64000",
+                "MOTOR_CALIB_RS_AXIS": "1"
+            }
+        },
+        {
+            "name": "RsCalib6A_C",
+            "displayName": "Rs a 6 A por 8 s alinhado na fase C (corrente lida so' por Ic)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MOTOR_CALIB_RUN": "ON",
+                "MOTOR_CALIB_TARGET_A": "6.0",
+                "MOTOR_CALIB_RS_TICKS": "64000",
+                "MOTOR_CALIB_RS_AXIS": "2"
+            }
+        },
+        {
+            "name": "LdLq",
+            "displayName": "Malha de corrente: degraus de 5 A em d e em q (rotor travado), captura de 8 kHz",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "LDLQ_TEST": "ON"
+            }
+        },
+        {
+            "name": "LdLqVolt",
+            "displayName": "Ld e Lq por onda quadrada de tensao nos eixos d e q (comissionamento, rotor livre)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MOTOR_CALIB_RUN": "ON",
+                "MOTOR_CALIB_LDQ": "ON"
+            }
+        },
+        {
+            "name": "SpeedSmall",
+            "displayName": "Malha de velocidade: degrau pequeno (150 -> 250 rpm), iq* ate' 10 A",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "SPEED_STEP": "SMALL",
+                "SPEED_IQ_MAX": "10.0"
+            }
+        },
+        {
+            "name": "SpeedSmallLpfCompare",
+            "displayName": "Malha de velocidade: SpeedSmall duas vezes no mesmo RUN, 1a com o filtro da velocidade em 1 polo e 2a em 2 polos (~132 Hz)",
+            "inherits": "SpeedSmall",
+            "cacheVariables": {
+                "VEL_LPF_COMPARE": "ON",
+                "VEL_SOURCE": "0"
+            }
+        },
+        {
+            "name": "SpeedSmallPllCompare",
+            "displayName": "Malha de velocidade: SpeedSmall cinco vezes no mesmo RUN — janela sem passa-baixa, janela com 1 polo, janela com 2 polos, PLL (830 rad/s) e PLL com Kt·iq/J (300 rad/s); captura de 8 kHz do degrau 250 -> 260 rpm, 1 s parado em malha fechada + 9 s com a malha desligada entre passadas para o dump (~75 s)",
+            "inherits": "SpeedSmall",
+            "cacheVariables": {
+                "VEL_PLL_COMPARE": "ON"
+            }
+        },
+        {
+            "name": "SpeedProtocol",
+            "displayName": "Protocolo da tese: SpeedSmall quatro vezes no mesmo RUN, uma passada por controlador, sempre na ordem PI, PID, fuzzy (s = 3/2), fuzzy (s = 1)",
+            "inherits": "SpeedSmall",
+            "cacheVariables": {
+                "SPEED_PROTOCOL": "ON"
+            }
+        },
+        {
+            "name": "SpeedProtocol40",
+            "displayName": "Protocolo da tese com 40 RUNs (teste de ruido x ressonancia no Bode, 2026-10-24)",
+            "inherits": "SpeedProtocol",
+            "cacheVariables": {
+                "SPEED_PROTOCOL_RUNS": "40"
+            }
+        },
+        {
+            "name": "SpeedProtocol100",
+            "displayName": "Protocolo da tese com 100 RUNs (~38 min; teste de ruido x ressonancia no Bode, 2026-10-24)",
+            "inherits": "SpeedProtocol",
+            "cacheVariables": {
+                "SPEED_PROTOCOL_RUNS": "100"
+            }
+        },
+        {
+            "name": "SpeedProtocolFluxMenos30",
+            "displayName": "Protocolo da tese com o fluxo dos imas emulado em -30 % (iq* x 0,7; ganhos do nominal, Busarello Secao V)",
+            "inherits": "SpeedProtocol",
+            "cacheVariables": {
+                "SPEED_FLUX_SCALE": "0.7"
+            }
+        },
+        {
+            "name": "SpeedProtocolFluxMais30",
+            "displayName": "Protocolo da tese com o fluxo dos imas emulado em +30 % (iq* x 1,3, ate' 13 A; ganhos do nominal, Busarello Secao V)",
+            "inherits": "SpeedProtocol",
+            "cacheVariables": {
+                "SPEED_FLUX_SCALE": "1.3"
+            }
+        },
+        {
+            "name": "SpeedFluxAlternado",
+            "displayName": "Fluxo dos imas emulado alternando por RUN (impar +30 %, par -30 %), so' PI, 200 RUNs com 5 s de repouso (~37 min)",
+            "inherits": "SpeedSmall",
+            "cacheVariables": {
+                "SPEED_FLUX_ALTERNATE": "ON",
+                "SPEED_PROTOCOL_RUNS": "200"
+            }
+        },
+        {
+            "name": "SpeedFluxAlternado3",
+            "displayName": "Fluxo dos imas emulado em ciclo por RUN (-30 %, nominal, +30 %), so' PI, 300 RUNs com 5 s de repouso (~55 min)",
+            "inherits": "SpeedSmall",
+            "cacheVariables": {
+                "SPEED_FLUX_ALTERNATE": "ON",
+                "SPEED_FLUX_ALT_STEPS": "3",
+                "SPEED_PROTOCOL_RUNS": "300"
+            }
+        },
+        {
+            "name": "SpeedLarge",
+            "displayName": "Malha de velocidade: degrau grande (0 -> 500 rpm)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "SPEED_STEP": "LARGE"
+            }
+        },
+        {
+            "name": "SpeedSmall100Hz",
+            "displayName": "Malha de velocidade: degrau pequeno com corte em 100 Hz (valor do artigo), para comparar",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "SPEED_STEP": "SMALL",
+                "SPEED_FC_HZ": "100.0"
+            }
+        },
+        {
+            "name": "SpeedMax5A",
+            "displayName": "Malha de velocidade: degrau 0 -> 600 rpm (perto do maximo com Vbus ~ 47 V), iq* ate' 5 A",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "SPEED_STEP": "LARGE",
+                "SPEED_LARGE_RADS": "62.8",
+                "SPEED_IQ_MAX": "5.0"
+            }
+        },
+        {
+            "name": "SpeedMax10A",
+            "displayName": "Malha de velocidade: degrau 0 -> 600 rpm, iq* ate' 10 A",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "SPEED_STEP": "LARGE",
+                "SPEED_LARGE_RADS": "62.8",
+                "SPEED_IQ_MAX": "10.0"
+            }
+        },
+        {
+            "name": "EncoderNoise",
+            "displayName": "Ruido do encoder parado com PWM ligado (iq* = 0), uma leitura por tick (igual as campanhas)",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "ENCODER_NOISE_TEST": "ON"
+            }
+        },
+        {
+            "name": "EncoderNoiseN8",
+            "displayName": "Ruido do encoder parado com PWM ligado (iq* = 0), media de 8 leituras",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "ENCODER_NOISE_TEST": "ON",
+                "ENCODER_OVERSAMPLE": "8"
+            }
+        },
+        {
+            "name": "SpeedMax5AN4",
+            "displayName": "SpeedMax5A com media de 4 leituras do encoder por tick",
+            "inherits": "SpeedMax5A",
+            "cacheVariables": {
+                "ENCODER_OVERSAMPLE": "4"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "EncoderCalib",
+            "configurePreset": "EncoderCalib"
+        },
+        {
+            "name": "EncoderCalibCheck",
+            "configurePreset": "EncoderCalibCheck"
+        },
+        {
+            "name": "Inertia",
+            "configurePreset": "Inertia"
+        },
+        {
+            "name": "RsCalib2A",
+            "configurePreset": "RsCalib2A"
+        },
+        {
+            "name": "RsCalib6A",
+            "configurePreset": "RsCalib6A"
+        },
+        {
+            "name": "RsCalib6A_B",
+            "configurePreset": "RsCalib6A_B"
+        },
+        {
+            "name": "RsCalib6A_C",
+            "configurePreset": "RsCalib6A_C"
+        },
+        {
+            "name": "LdLq",
+            "configurePreset": "LdLq"
+        },
+        {
+            "name": "LdLqVolt",
+            "configurePreset": "LdLqVolt"
+        },
+        {
+            "name": "SpeedSmall",
+            "configurePreset": "SpeedSmall"
+        },
+        {
+            "name": "SpeedSmallLpfCompare",
+            "configurePreset": "SpeedSmallLpfCompare"
+        },
+        {
+            "name": "SpeedSmallPllCompare",
+            "configurePreset": "SpeedSmallPllCompare"
+        },
+        {
+            "name": "SpeedProtocol",
+            "configurePreset": "SpeedProtocol"
+        },
+        {
+            "name": "SpeedProtocol40",
+            "configurePreset": "SpeedProtocol40"
+        },
+        {
+            "name": "SpeedProtocol100",
+            "configurePreset": "SpeedProtocol100"
+        },
+        {
+            "name": "SpeedProtocolFluxMenos30",
+            "configurePreset": "SpeedProtocolFluxMenos30"
+        },
+        {
+            "name": "SpeedProtocolFluxMais30",
+            "configurePreset": "SpeedProtocolFluxMais30"
+        },
+        {
+            "name": "SpeedFluxAlternado",
+            "configurePreset": "SpeedFluxAlternado"
+        },
+        {
+            "name": "SpeedFluxAlternado3",
+            "configurePreset": "SpeedFluxAlternado3"
+        },
+        {
+            "name": "SpeedLarge",
+            "configurePreset": "SpeedLarge"
+        },
+        {
+            "name": "SpeedSmall100Hz",
+            "configurePreset": "SpeedSmall100Hz"
+        },
+        {
+            "name": "SpeedMax5A",
+            "configurePreset": "SpeedMax5A"
+        },
+        {
+            "name": "SpeedMax10A",
+            "configurePreset": "SpeedMax10A"
+        },
+        {
+            "name": "EncoderNoise",
+            "configurePreset": "EncoderNoise"
+        },
+        {
+            "name": "EncoderNoiseN8",
+            "configurePreset": "EncoderNoiseN8"
+        },
+        {
+            "name": "SpeedMax5AN4",
+            "configurePreset": "SpeedMax5AN4"
+        }
+    ]
+}
